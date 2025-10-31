@@ -1,0 +1,147 @@
+{
+  "clustering_method": "threshold_based_demo",
+  "n_clusters": 5,
+  "segment_profiles": {
+    "0": {
+      "sentiment": [
+        0.8,
+        0.9,
+        0.7
+      ],
+      "persuasion_score": [
+        85.0,
+        90.0,
+        88.0
+      ],
+      "strategy": "core_supporters",
+      "count": 3
+    },
+    "1": {
+      "sentiment": [
+        0.3,
+        0.2,
+        0.4
+      ],
+      "persuasion_score": [
+        65.0,
+        58.0,
+        62.0
+      ],
+      "strategy": "persuadable_positive",
+      "count": 3
+    },
+    "2": {
+      "sentiment": [
+        0.0,
+        -0.1,
+        -0.2
+      ],
+      "persuasion_score": [
+        45.0,
+        40.0,
+        35.0
+      ],
+      "strategy": "undecided_neutral",
+      "count": 3
+    },
+    "3": {
+      "sentiment": [
+        -0.5,
+        -0.4
+      ],
+      "persuasion_score": [
+        25.0,
+        30.0
+      ],
+      "strategy": "skeptical_low",
+      "count": 2
+    },
+    "4": {
+      "sentiment": [
+        -0.6,
+        -0.8,
+        -0.9,
+        -0.7
+      ],
+      "persuasion_score": [
+        20.0,
+        15.0,
+        10.0,
+        12.0
+      ],
+      "strategy": "opposition",
+      "count": 4
+    }
+  },
+  "campaign_strategies": {
+    "core_supporters": {
+      "name": "Core Supporters",
+      "description": "High sentiment, high persuasion - mobilize and activate",
+      "tactics": [
+        "GOTV campaigns",
+        "Volunteer recruitment",
+        "Donation drives",
+        "Social media amplification"
+      ],
+      "messaging": "Reinforce commitment, highlight achievements, call to action"
+    },
+    "persuadable_positive": {
+      "name": "Persuadable Positive",
+      "description": "Moderate-high sentiment, medium persuasion - convert to supporters",
+      "tactics": [
+        "Targeted messaging",
+        "Policy explanations",
+        "Success stories",
+        "Community events"
+      ],
+      "messaging": "Build on positive sentiment, address concerns, provide detailed policy info"
+    },
+    "undecided_neutral": {
+      "name": "Undecided Neutral",
+      "description": "Low sentiment, medium persuasion - educate and engage",
+      "tactics": [
+        "Educational content",
+        "Town halls",
+        "Direct outreach",
+        "Issue-based campaigns"
+      ],
+      "messaging": "Neutral, fact-based information, address key issues, build trust"
+    },
+    "skeptical_low": {
+      "name": "Skeptical Low",
+      "description": "Negative sentiment, low persuasion - damage control",
+      "tactics": [
+        "Fact-checking",
+        "Myth-busting",
+        "Testimonials",
+        "Limited engagement"
+      ],
+      "messaging": "Address misconceptions, provide counter-narratives, focus on common ground"
+    },
+    "opposition": {
+      "name": "Opposition",
+      "description": "Very negative sentiment, very low persuasion - minimal engagement",
+      "tactics": [
+        "Monitor sentiment",
+        "Defensive messaging",
+        "Avoid confrontation"
+      ],
+      "messaging": "Respectful disagreement, focus on shared values, avoid polarization"
+    }
+  },
+  "distribution": {
+    "Core Supporters": 3,
+    "Persuadable Positive": 3,
+    "Undecided Neutral": 3,
+    "Skeptical Low": 2,
+    "Opposition": 4
+  },
+  "feature_names": [
+    "sentiment",
+    "persuasion_score",
+    "interest_numeric",
+    "message_length",
+    "economy_interest",
+    "security_interest"
+  ]
+}

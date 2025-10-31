@@ -1,0 +1,53 @@
+{
+  "name": "AI Voter Intelligence Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "webhook/whatsapp",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "WhatsAppWebhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [300, 200]
+    },
+    {
+      "parameters": {
+        "url": "http://backend:8000/webhook/whatsapp",
+        "responseFormat": "json",
+        "options": {}
+      },
+      "id": "ForwardToBackend",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 2,
+      "position": [600, 200]
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "schema": "public",
+        "table": "message_logs"
+      },
+      "id": "LogMessage",
+      "name": "Supabase",
+      "type": "community.supabase",
+      "typeVersion": 1,
+      "position": [900, 200]
+    }
+  ],
+  "connections": {
+    "WhatsAppWebhook": {
+      "main": [
+        [{ "node": "ForwardToBackend", "type": "main", "index": 0 }]
+      ]
+    },
+    "ForwardToBackend": {
+      "main": [
+        [{ "node": "LogMessage", "type": "main", "index": 0 }]
+      ]
+    }
+  }
+}
