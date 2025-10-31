@@ -15,7 +15,7 @@
     },
     {
       "parameters": {
-        "url": "http://backend:8000/webhook/whatsapp",
+        "url": "http://localhost:8000/webhook/whatsapp",
         "responseFormat": "json",
         "options": {}
       },
