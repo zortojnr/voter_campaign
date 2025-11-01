@@ -3,9 +3,19 @@
   "nodes": [
     {
       "parameters": {
-        "path": "webhook/whatsapp",
-        "responseMode": "onReceived",
-        "options": {}
+        "path": "whatsapp",
+        "httpMethod": "POST",
+        "responseMode": "lastNode",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
       },
       "id": "WhatsAppWebhook",
       "name": "Webhook",
@@ -16,6 +26,9 @@
     {
       "parameters": {
         "url": "http://localhost:8000/webhook/whatsapp",
+        "method": "POST",
+        "jsonParameters": true,
+        "bodyParametersJson": "={{ JSON.stringify($json) }}",
         "responseFormat": "json",
         "options": {}
       },
